@@ -1,0 +1,14 @@
+{
+  "venvPath": ".",
+  "venv": ".venv",
+  "extraPaths": [
+    "backend",
+    ".venv/Lib/site-packages",
+    "C:/Users/hann0/AppData/Roaming/Python/Python311/site-packages",
+    "C:/Program Files/Python311/Lib/site-packages"
+  ],
+  "include": [
+    "src",
+    "backend"
+  ]
+}

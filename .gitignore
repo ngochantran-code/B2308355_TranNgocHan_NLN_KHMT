@@ -1,0 +1,64 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Frontend dependencies and builds
+node_modules/
+dist/
+.vite/
+
+# Local environments and secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Datasets, archives, caches, and training runs
+/rice_dataset/
+/rice-disease.v2-rice-disease-seg.coco/
+/demo_samples/
+*.zip
+/artifacts/torch_cache/
+/artifacts/hf_cache/
+/artifacts/symptom_pipeline_v1/crops/
+/artifacts/charts_chuong3/
+/yolo11s_seg_224-8/
+runs/
+wandb/
+checkpoints/
+
+# Ignore all image assets and generated media
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.bmp
+*.gif
+*.tif
+*.tiff
+*.svg
+*.ico
+
+# Ignore model weights by default; keep only runtime-required weights
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+!/artifacts/image/best.pt
+!/artifacts/fusion/gate_best.pt
+
+# Local editor and temporary files
+.vscode/
+.idea/
+*.log
+*.tmp
+*.temp
+.DS_Store
+Thumbs.db
+*.pptx

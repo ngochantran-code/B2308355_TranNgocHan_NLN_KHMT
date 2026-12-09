@@ -1,0 +1,18 @@
+{
+  "model_type": "tfidf_linearsvc_calibrated",
+  "classes": [
+    "Bacterial Leaf Blight",
+    "Bakanae Disease",
+    "Blast",
+    "Brown Spot",
+    "False Smut",
+    "Healthy",
+    "Leaf Scald",
+    "Narrow Brown Spot",
+    "Sheath Blight"
+  ],
+  "manifest_sha256": "0dcb45fef97736ebdb396c41f70e990ddb883c41dde2e5bd78d0df9f7fb3482b",
+  "model_sha256": "dc8a9af27eb3b103b056ea83d395089d8c26992b6bf4bdbff59040a9b08e27c2",
+  "input_csv_sha256": "55a957722559cd2a109bf47d4d7391e0d4f91f3d46edee23bc80e320796b9f4d",
+  "sklearn_version": "1.9.0"
+}

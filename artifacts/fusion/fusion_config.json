@@ -1,0 +1,28 @@
+{
+  "classes": [
+    "Bacterial Leaf Blight",
+    "Bakanae Disease",
+    "Blast",
+    "Brown Spot",
+    "False Smut",
+    "Healthy",
+    "Leaf Scald",
+    "Narrow Brown Spot",
+    "Sheath Blight"
+  ],
+  "hidden": 16,
+  "calibration": {
+    "image_temperature": 1.25,
+    "text_temperature": 1.0,
+    "fixed_alpha": 0.85,
+    "fusion_alpha": 0.5
+  },
+  "selected_strategy": "gated",
+  "best_epoch": 250,
+  "branch_digests": {
+    "image": "25ed6fc7979345b38954b0af1f699c030cbb3359bb0c8b178592dc47c51a454f",
+    "image_classifier": "ed877e94452bc3c6a10a9040e5e3cd0d3c15fe4ee30163402716d562128e4e5c",
+    "text": "dc8a9af27eb3b103b056ea83d395089d8c26992b6bf4bdbff59040a9b08e27c2"
+  },
+  "seed": 42
+}

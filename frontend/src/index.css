@@ -1,0 +1,1605 @@
+:root {
+  --primary: #15803d;
+  --primary-light: #22c55e;
+  --primary-dark: #166534;
+  --primary-bg: #f0fdf4;
+  --accent: #eab308;
+  --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #f0fdf4 100%);
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+  --card-bg: #ffffff;
+  --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.03);
+  --card-shadow-hover: 0 20px 30px -10px rgba(0, 0, 0, 0.08);
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg-gradient);
+  color: var(--text-main);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+.app-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+}
+
+/* Header */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo-badge {
+  background: #dcfce7;
+  color: var(--primary);
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  box-shadow: 0 4px 12px rgba(22, 101, 52, 0.12);
+}
+
+.logo-image {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  padding: 2px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 12px rgba(22, 101, 52, 0.12);
+}
+
+.title-section h1 {
+  font-size: 24px;
+  font-weight: 800;
+  color: #14532d;
+  letter-spacing: -0.5px;
+}
+
+.title-section p {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 600;
+  background: #f1f5f9;
+  color: var(--text-muted);
+}
+
+.status-pill.online {
+  background: #dcfce7;
+  color: var(--primary-dark);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #94a3b8;
+}
+
+.status-pill.online .status-dot {
+  background: var(--primary-light);
+  box-shadow: 0 0 8px var(--primary-light);
+}
+
+/* Main Grid */
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 900px) {
+  .main-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Cards */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--card-shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  box-shadow: var(--card-shadow-hover);
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin-bottom: 16px;
+}
+
+.card-subtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: -10px;
+  margin-bottom: 16px;
+}
+
+/* Image Upload Area */
+.upload-dropzone {
+  border: 2px dashed #cbd5e1;
+  border-radius: var(--radius-md);
+  padding: 28px 16px;
+  text-align: center;
+  cursor: pointer;
+  background: #f8fafc;
+  transition: all 0.2s ease;
+}
+
+.upload-dropzone:hover {
+  border-color: var(--primary-light);
+  background: var(--primary-bg);
+}
+
+.upload-dropzone.has-file {
+  border-style: solid;
+  border-color: var(--primary-light);
+  background: #ffffff;
+  padding: 16px;
+}
+
+.preview-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.preview-image {
+  max-width: 100%;
+  max-height: 240px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.file-info {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 13px;
+  color: var(--text-muted);
+  align-items: center;
+  padding: 6px 10px;
+  background: #f1f5f9;
+  border-radius: var(--radius-sm);
+}
+
+.btn-remove {
+  background: #fee2e2;
+  color: #dc2626;
+  border: none;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.btn-remove:hover {
+  background: #fecaca;
+}
+
+/* Symptom Text Input */
+.symptom-textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.symptom-textarea:focus {
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.15);
+}
+
+/* Quick tags */
+.quick-tags {
+  margin-top: 12px;
+}
+
+.quick-tags-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag-btn {
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #e2e8f0;
+  border-radius: 9999px;
+  padding: 4px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tag-btn:hover {
+  background: var(--primary-bg);
+  border-color: var(--primary-light);
+  color: var(--primary-dark);
+}
+
+/* Strategy Selector */
+.strategy-box {
+  background: #f8fafc;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  margin-bottom: 20px;
+}
+
+.strategy-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #334155;
+}
+
+.strategy-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.strategy-btn {
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.strategy-btn.active {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary-dark);
+  box-shadow: 0 4px 8px rgba(21, 128, 61, 0.2);
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.btn-primary {
+  flex: 2;
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 4px 12px rgba(21, 128, 61, 0.25);
+  transition: all 0.2s;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  flex: 1;
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-secondary:hover {
+  background: #e2e8f0;
+}
+
+/* Alert / Error */
+.alert-error {
+  background: #fef2f2;
+  border-left: 4px solid #ef4444;
+  color: #991b1b;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+/* Result Section */
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.prediction-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: #dbeafe;
+  color: #1e40af;
+  margin-bottom: 8px;
+}
+
+.prediction-name {
+  font-size: 28px;
+  font-weight: 800;
+  color: #14532d;
+  letter-spacing: -0.4px;
+  line-height: 1.25;
+  margin-bottom: 4px;
+}
+
+.confidence-display {
+  text-align: right;
+}
+
+.confidence-number {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.confidence-label {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Top K Bars */
+.topk-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.topk-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.topk-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.topk-bar-bg {
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.topk-bar-fill {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 9999px;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Disease Advice */
+.advice-box {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-top: 20px;
+}
+
+.advice-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #166534;
+  margin-bottom: 8px;
+}
+
+.advice-content {
+  font-size: 13.5px;
+  color: #1e293b;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Multimodal Details */
+.fusion-meta-box {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+  padding: 12px;
+  background: #f8fafc;
+  border-radius: var(--radius-sm);
+  margin-top: 16px;
+  font-size: 12px;
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.meta-item-label {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.meta-item-value {
+  font-weight: 700;
+  color: #1e293b;
+}
+
+/* Spinner */
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #ffffff;
+  border-bottom-color: transparent;
+  border-radius: 50%;
+  display: inline-block;
+  animation: rotation 1s linear infinite;
+}
+
+@keyframes rotation {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Footer */
+.app-footer {
+  margin-top: 40px;
+  text-align: center;
+  font-size: 13px;
+  color: #94a3b8;
+  border-top: 1px solid var(--border-color);
+  padding-top: 20px;
+}
+
+
+/* ===== Điều hướng, trang chủ, trang bệnh ===== */
+.main-nav { display: flex; gap: 8px; margin: 0 0 20px; }
+.main-nav a { padding: 8px 16px; border-radius: 999px; text-decoration: none; color: #334155; font-weight: 600; font-size: 14px; background: #f1f5f9; }
+.main-nav a.active { background: #15803d; color: #fff; }
+.home-hero { text-align: center; padding: 36px 20px; border-radius: 16px; background: linear-gradient(135deg, #f0fdf4, #dcfce7); margin-bottom: 28px; }
+.home-hero h2 { font-size: 26px; margin: 0 0 10px; color: #14532d; }
+.home-hero p { max-width: 680px; margin: 0 auto 18px; color: #334155; line-height: 1.6; }
+.home-cta { display: inline-flex; text-decoration: none; justify-content: center; }
+.home-section { margin-bottom: 28px; }
+.home-section h3 { margin: 0 0 14px; color: #14532d; }
+.home-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.home-step { text-align: center; }
+.home-step-icon { font-size: 30px; margin-bottom: 6px; }
+.home-step p { color: #475569; font-size: 14px; line-height: 1.5; margin: 6px 0 0; }
+.disease-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.disease-card { text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 4px; }
+.disease-card-icon { font-size: 28px; }
+.disease-card-name { font-weight: 800; color: #14532d; font-size: 20px; line-height: 1.3; letter-spacing: -0.3px; margin-top: 4px; }
+.disease-card.expanded .disease-card-name { font-size: 26px; }
+.disease-card-sci { font-size: 12px; color: #64748b; font-style: italic; }
+.disease-card p { font-size: 13.5px; color: #475569; line-height: 1.5; margin: 6px 0; }
+.disease-card-link { margin-top: auto; color: #15803d; font-weight: 600; font-size: 13px; }
+.home-note { padding: 14px 16px; border-radius: 10px; background: #fffbeb; border-left: 4px solid #f59e0b; color: #92400e; font-size: 13.5px; line-height: 1.5; }
+.back-link { display: inline-block; margin-bottom: 12px; color: #15803d; text-decoration: none; font-weight: 600; }
+.disease-hero { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 18px; }
+.disease-hero h2 { font-size: 30px; font-weight: 800; letter-spacing: -0.5px; line-height: 1.25; margin: 0 0 6px; color: #14532d; }
+.disease-hero p { margin: 8px 0 0; color: #334155; line-height: 1.6; }
+.disease-hero-icon { font-size: 44px; }
+.disease-two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 18px; }
+.disease-list { margin: 0; padding-left: 20px; color: #334155; line-height: 1.6; font-size: 14px; }
+.stage-list { display: flex; flex-direction: column; gap: 14px; }
+.stage-item { border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; }
+.stage-name { font-weight: 700; color: #14532d; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+.stage-number { width: 26px; height: 26px; border-radius: 50%; background: #15803d; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; }
+.stage-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.stage-label { font-weight: 600; font-size: 13px; margin-bottom: 4px; }
+.stage-label.prevent { color: #15803d; }
+.stage-label.treat { color: #b45309; }
+.disclaimer { margin-top: 14px; font-size: 12.5px; color: #64748b; line-height: 1.5; }
+.disease-link { display: inline-block; margin-top: 6px; color: #15803d; font-weight: 600; font-size: 13px; text-decoration: none; }
+.disease-link:hover { text-decoration: underline; }
+.disease-link.small { display: block; margin-top: 2px; font-size: 12px; font-weight: 500; }
+
+
+/* ===== Thẻ bệnh mở rộng, thư viện ảnh Bento & Lightbox ===== */
+.section-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.section-header-row h3 {
+  margin-bottom: 6px;
+}
+.section-header-row .home-hint {
+  margin: 0;
+}
+.healthy-ref-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #166534;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+.healthy-ref-pill:hover {
+  background: #dcfce7;
+  transform: translateY(-1px);
+}
+.home-hint { margin: -6px 0 14px; color: #64748b; font-size: 13.5px; }
+.disease-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(276px, 1fr)); gap: 20px; }
+.disease-card { padding: 0; overflow: hidden; transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease; }
+.disease-card:not(.expanded):hover { transform: translateY(-3px); border-color: #86efac; }
+.disease-card.expanded { grid-column: 1 / -1; border-color: #86efac; }
+.disease-card-head { all: unset; box-sizing: border-box; display: flex; flex-direction: column; cursor: pointer; width: 100%; height: 100%; }
+.disease-card-head:focus-visible { outline: 3px solid #86efac; outline-offset: -3px; }
+.disease-card-meta { display: flex; flex-direction: column; gap: 4px; padding: 14px 18px 16px; flex: 1; }
+.disease-card-footer { margin-top: auto; padding-top: 8px; }
+.disease-card-body { padding: 16px 20px 20px; border-top: 1px solid #e2e8f0; background: #fcfefd; }
+.expanded-gallery-block { margin-bottom: 18px; padding-bottom: 16px; border-bottom: 1px dashed #e2e8f0; }
+.disease-card-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; padding-top: 14px; border-top: 1px solid #e2e8f0; }
+
+/* Bento Collage trên thẻ Trang chủ */
+.gallery-bento {
+  display: grid;
+  grid-template-columns: 1.75fr 1fr;
+  gap: 3px;
+  height: 178px;
+  background: #e2e8f0;
+  overflow: hidden;
+  border-bottom: 1px solid #e2e8f0;
+}
+.gallery-bento.single {
+  grid-template-columns: 1fr;
+}
+.gallery-bento-main {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+.gallery-bento-main img,
+.gallery-bento-sub img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+.disease-card:hover .gallery-bento-main img {
+  transform: scale(1.05);
+}
+.gallery-bento-side {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 3px;
+  height: 100%;
+}
+.gallery-bento-sub {
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+}
+.disease-card:hover .gallery-bento-sub img {
+  transform: scale(1.06);
+}
+.gallery-count-badge {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(4px);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+.gallery-more-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.52);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Lưới ảnh lớn (Large Gallery) */
+.gallery-header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.gallery-sub-hint {
+  font-size: 12.5px;
+  color: #64748b;
+}
+.gallery.large {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 6px;
+}
+.gallery-figure {
+  margin: 0;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.gallery.interactive .gallery-figure {
+  cursor: zoom-in;
+}
+.gallery.interactive .gallery-figure:hover {
+  transform: translateY(-2px);
+  border-color: #86efac;
+  box-shadow: 0 10px 20px -6px rgba(21, 128, 61, 0.14);
+}
+.gallery-img-wrap {
+  position: relative;
+  height: 185px;
+  overflow: hidden;
+  background: #f1f5f9;
+}
+.gallery-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+.gallery.interactive .gallery-figure:hover .gallery-img-wrap img {
+  transform: scale(1.05);
+}
+.gallery-zoom-hint {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.72);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.gallery.interactive .gallery-figure:hover .gallery-zoom-hint {
+  opacity: 1;
+  transform: translateY(0);
+}
+.gallery figcaption {
+  font-size: 12.5px;
+  color: #334155;
+  padding: 9px 12px;
+  line-height: 1.45;
+  background: #ffffff;
+}
+.gallery-empty { display: flex; align-items: center; justify-content: center; gap: 8px; border: 1px dashed #cbd5e1; border-radius: 8px; background: #f8fafc; color: #94a3b8; font-size: 13px; margin-bottom: 8px; }
+.gallery-empty.small { height: 140px; }
+.gallery-empty.large { height: 160px; }
+
+/* Hero Trang Chi tiết Bệnh có ảnh đại diện lớn */
+.disease-hero {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 24px;
+  align-items: stretch;
+  margin-bottom: 18px;
+  background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+  border-color: #bbf7d0;
+}
+@media (max-width: 780px) {
+  .disease-hero {
+    grid-template-columns: 1fr;
+  }
+}
+.disease-hero-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.disease-hero-tag {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #166534;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-bottom: 8px;
+}
+.disease-hero-quick {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #ffffff;
+  border-left: 4px solid #22c55e;
+  font-size: 13.5px;
+  color: #1e293b;
+  line-height: 1.55;
+}
+.disease-hero-cta-row {
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+}
+.disease-hero-cover {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  min-height: 230px;
+  max-height: 280px;
+  cursor: zoom-in;
+  border: 2px solid #bbf7d0;
+  box-shadow: 0 12px 24px -8px rgba(21, 128, 61, 0.2);
+}
+.disease-hero-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+.disease-hero-cover:hover img {
+  transform: scale(1.04);
+}
+.disease-hero-cover-caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 10px 12px;
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.82), transparent);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: right;
+}
+
+/* Lightbox Xem ảnh toàn màn hình */
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.lightbox-content {
+  position: relative;
+  max-width: 920px;
+  width: 100%;
+  background: #0f172a;
+  border-radius: 16px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+  color: #f8fafc;
+}
+.lightbox-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.lightbox-close:hover {
+  background: rgba(239, 68, 68, 0.85);
+}
+.lightbox-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 320px;
+  max-height: 68vh;
+  background: #020617;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.lightbox-main-img {
+  max-width: 100%;
+  max-height: 68vh;
+  object-fit: contain;
+  display: block;
+}
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+.lightbox-nav:hover {
+  background: rgba(34, 197, 94, 0.85);
+}
+.lightbox-nav.prev { left: 12px; }
+.lightbox-nav.next { right: 12px; }
+.lightbox-caption-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+.lightbox-counter {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #15803d;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+}
+.lightbox-caption-text {
+  font-size: 14px;
+  color: #e2e8f0;
+  margin: 0;
+}
+.lightbox-filmstrip {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+.lightbox-thumb {
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  overflow: hidden;
+  width: 64px;
+  height: 48px;
+  flex-shrink: 0;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s, border-color 0.2s;
+  background: none;
+}
+.lightbox-thumb.active,
+.lightbox-thumb:hover {
+  opacity: 1;
+  border-color: #22c55e;
+}
+.lightbox-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.detail-block { margin-bottom: 16px; }
+.detail-title { font-weight: 700; color: #14532d; margin-bottom: 8px; }
+.disease-details { margin-top: 12px; }
+
+.detail-sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+.detail-section { background: #f8fafc; border-radius: 10px; padding: 12px 14px; }
+.detail-section strong { color: #14532d; font-size: 14px; }
+.detail-section p { margin: 4px 0 0; color: #334155; font-size: 13.5px; line-height: 1.6; }
+
+
+/* ===== Chuyên mục mở rộng trên Trang Chi tiết Bệnh ===== */
+.section-anchor {
+  scroll-margin-top: 20px;
+}
+.disease-hero-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.disease-hero-badges .disease-hero-tag {
+  margin-bottom: 0;
+}
+.severity-pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.severity-pill.danger {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+.severity-pill.warning {
+  background: #fef3c7;
+  color: #b45309;
+  border: 1px solid #fde68a;
+}
+.severity-pill.moderate {
+  background: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #bae6fd;
+}
+.severity-pill.safe {
+  background: #dcfce7;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}
+.disease-hero-quick.treatment {
+  margin-top: 8px;
+  border-left-color: #0284c7;
+  background: #f8fafc;
+}
+
+/* Thanh nhảy nhanh các mục */
+.quick-jump-bar {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 6px 2px 14px;
+  margin-bottom: 6px;
+}
+.quick-jump-btn {
+  flex-shrink: 0;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.quick-jump-btn:hover {
+  background: #f0fdf4;
+  border-color: #22c55e;
+  color: #166534;
+  transform: translateY(-1px);
+}
+
+/* Bảng Hồ sơ Kỹ thuật (Fact Sheet Grid) */
+.fact-sheet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+.fact-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.fact-card.wide {
+  grid-column: 1 / -1;
+}
+.fact-card.tone-danger {
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+.fact-card.tone-warning {
+  background: #fffbeb;
+  border-color: #fde68a;
+}
+.fact-card.tone-safe {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+.fact-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+.fact-value {
+  font-size: 14px;
+  color: #0f172a;
+  line-height: 1.45;
+}
+
+/* Bảng Chẩn đoán Phân biệt */
+.diff-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 14px;
+  margin-top: 10px;
+}
+.diff-card {
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ffffff;
+}
+.diff-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: #f1f5f9;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 13.5px;
+  color: #1e293b;
+}
+.diff-compare-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+@media (max-width: 600px) {
+  .diff-compare-cols {
+    grid-template-columns: 1fr;
+  }
+}
+.diff-col {
+  padding: 12px 14px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #334155;
+}
+.diff-col.current {
+  background: #f0fdf4;
+  border-right: 1px solid #e2e8f0;
+}
+.diff-col-tag {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #166534;
+  background: #dcfce7;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+.diff-col-tag.muted {
+  color: #475569;
+  background: #e2e8f0;
+}
+
+/* Khối IPM, Ngưỡng phòng trừ & Hoạt chất */
+.ipm-highlight-panel {
+  background: linear-gradient(135deg, #f8fafc 0%, #f0fdf4 100%);
+  border: 1px solid #bbf7d0;
+  border-radius: 14px;
+  padding: 18px;
+  margin: 20px 0;
+}
+.ipm-sub-box {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 12px 14px;
+  border: 1px solid #e2e8f0;
+  margin-top: 10px;
+}
+.ipm-sub-box strong {
+  display: block;
+  font-size: 13.5px;
+  color: #14532d;
+  margin-bottom: 4px;
+}
+.ipm-sub-box p {
+  font-size: 13.5px;
+  color: #334155;
+  line-height: 1.6;
+  margin: 0;
+}
+.ingredient-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.ingredient-pill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #ecfdf5;
+  border: 1px solid #86efac;
+  color: #14532d;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+/* Hướng dẫn Thăm đồng & 4 Đúng */
+.scouting-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+}
+.scouting-steps {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #334155;
+  font-size: 13.8px;
+  line-height: 1.6;
+}
+.four-rights-box {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+.four-rights-box .detail-title {
+  color: #92400e;
+}
+.four-rights-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+.four-right-item {
+  background: #ffffff;
+  border: 1px solid #fef3c7;
+  border-radius: 10px;
+  padding: 12px;
+}
+.four-right-item strong {
+  display: block;
+  color: #b45309;
+  font-size: 13.5px;
+  margin-bottom: 4px;
+}
+.four-right-item p {
+  font-size: 13px;
+  color: #475569;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Danh sách Bệnh Liên quan Cuối trang */
+.related-diseases-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+.related-disease-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.2s ease;
+}
+.related-disease-item:hover {
+  border-color: #86efac;
+  background: #f0fdf4;
+  transform: translateY(-2px);
+}
+.related-disease-item img {
+  width: 52px;
+  height: 52px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid #cbd5e1;
+}
+.related-disease-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.related-disease-text strong {
+  font-size: 13.5px;
+  color: #14532d;
+  line-height: 1.3;
+}
+.related-disease-text span {
+  font-size: 11.5px;
+  color: #64748b;
+  font-style: italic;
+}
+
+/* ===== Khung Kết quả Chẩn đoán Đầy đủ (PredictionResult) ===== */
+.prediction-sci-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  color: #475569;
+  margin: 4px 0 6px;
+}
+.prediction-class-tag {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.uncertainty-alert-box {
+  margin-top: 16px;
+  padding: 14px 16px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-left: 4px solid #f59e0b;
+  border-radius: 8px;
+  color: #92400e;
+}
+.uncertainty-alert-title {
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.uncertainty-alert-msg {
+  font-size: 13px;
+  line-height: 1.55;
+  margin-bottom: 6px;
+}
+.uncertainty-alert-rec {
+  font-size: 13px;
+  font-weight: 600;
+  color: #b45309;
+}
+
+.roi-preview-panel {
+  margin-top: 16px;
+  padding: 14px 16px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.roi-preview-img {
+  width: 124px;
+  height: 124px;
+  border-radius: 10px;
+  border: 2px solid #86efac;
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08);
+}
+.roi-preview-desc {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  color: #475569;
+  line-height: 1.55;
+}
+.roi-preview-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+  color: #14532d;
+  font-size: 14px;
+}
+.roi-method-pill {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #166534;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.roi-preview-desc p {
+  margin: 4px 0 6px;
+}
+.roi-meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.fusion-panel {
+  margin-top: 16px;
+  padding: 14px 16px;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 10px;
+}
+.fusion-panel-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0c4a6e;
+  margin-bottom: 8px;
+}
+.fusion-reason-banner {
+  font-size: 13px;
+  font-weight: 600;
+  color: #166534;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  padding: 7px 11px;
+  border-radius: 7px;
+  margin-bottom: 10px;
+}
+.fusion-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 10px;
+}
+.fusion-meta-grid .meta-item {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 8px 11px;
+}
+.meta-item-value.highlight {
+  color: #0369a1;
+}
+.meta-sub-code {
+  font-weight: 500;
+  color: #64748b;
+  font-size: 11.5px;
+}
+
+.prob-section-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #334155;
+  margin-bottom: 8px;
+}
+
+.advice-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.advice-header-row .advice-title {
+  margin-bottom: 0;
+}
+.advice-detail-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: #15803d;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+.advice-detail-btn:hover {
+  background: #166534;
+}
+
+.result-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+}
+.result-info-card {
+  background: #ffffff;
+  border: 1px solid #dcfce7;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 13px;
+  color: #334155;
+  line-height: 1.55;
+}
+.result-info-card.highlight {
+  background: #ecfdf5;
+  border-color: #86efac;
+}
+.result-info-card-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #14532d;
+  margin-bottom: 6px;
+}
+.result-info-card p {
+  margin: 0 0 6px;
+}
+.result-mini-list {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  font-size: 12.5px;
+  color: #475569;
+}
+.result-mini-list li {
+  margin-bottom: 3px;
+}
+
+.result-stages-box {
+  margin-top: 14px;
+  background: #ffffff;
+  border: 1px solid #bbf7d0;
+  border-radius: 10px;
+  padding: 14px;
+}
+.result-stages-header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+  color: #14532d;
+  font-size: 14px;
+}
+.result-stage-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.result-stage-tab {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.result-stage-tab:hover {
+  border-color: #22c55e;
+  background: #f0fdf4;
+}
+.result-stage-tab.active {
+  background: #15803d;
+  border-color: #15803d;
+  color: #ffffff;
+}
+.result-stage-panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 14px;
+  padding-top: 8px;
+  border-top: 1px dashed #e2e8f0;
+}
+.result-stage-col {
+  font-size: 13px;
+}
+
+@media (max-width: 640px) {
+  .roi-preview-panel {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
